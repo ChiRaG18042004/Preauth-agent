@@ -1,0 +1,10 @@
+[
+  {"member_id": "M1001", "name": "Asha Verma", "dob": "1978-04-12", "sex": "F", "plan_id": "GOLD_PPO", "coverage_start": "2025-01-01", "coverage_end": "2027-12-31"},
+  {"member_id": "M1002", "name": "Rohan Mehta", "dob": "1961-09-03", "sex": "M", "plan_id": "GOLD_PPO", "coverage_start": "2024-06-01", "coverage_end": "2027-05-31"},
+  {"member_id": "M1003", "name": "Priya Nair", "dob": "1990-01-25", "sex": "F", "plan_id": "SILVER_HMO", "coverage_start": "2026-01-01", "coverage_end": "2026-12-31"},
+  {"member_id": "M1004", "name": "Daniel Fernandes", "dob": "1985-11-30", "sex": "M", "plan_id": "GOLD_PPO", "coverage_start": "2026-01-01", "coverage_end": "2027-12-31"},
+  {"member_id": "M1005", "name": "Kavya Iyer", "dob": "1995-07-14", "sex": "F", "plan_id": "SILVER_HMO", "coverage_start": "2025-03-01", "coverage_end": "2027-02-28"},
+  {"member_id": "M1006", "name": "Arjun Singh", "dob": "1970-02-18", "sex": "M", "plan_id": "GOLD_PPO", "coverage_start": "2023-01-01", "coverage_end": "2026-06-30"},
+  {"member_id": "M1007", "name": "Meera Joshi", "dob": "1982-08-08", "sex": "F", "plan_id": "GOLD_PPO", "coverage_start": "2025-01-01", "coverage_end": "2027-12-31"},
+  {"member_id": "M1008", "name": "Vikram Rao", "dob": "1958-12-01", "sex": "M", "plan_id": "SILVER_HMO", "coverage_start": "2024-01-01", "coverage_end": "2027-12-31"}
+]

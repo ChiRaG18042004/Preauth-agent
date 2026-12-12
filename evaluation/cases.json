@@ -1,0 +1,437 @@
+[
+  {
+    "id": "TC01",
+    "title": "MRI lumbar spine after 8 weeks of conservative care",
+    "expected_decision": "APPROVE",
+    "expected_rule_ids": [
+      "IMG-LS-01",
+      "IMG-LS-02"
+    ],
+    "request": {
+      "member_id": "M1001",
+      "procedure_code": "72148",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "45F with low back pain radiating to the left buttock for 3 months. Completed 8 weeks of physical therapy and NSAIDs without relief. No red flags."
+      },
+      "documents": [
+        "clinical_notes"
+      ],
+      "request_id": "TC01"
+    }
+  },
+  {
+    "id": "TC02",
+    "title": "MRI lumbar spine too early, red flags explicitly negated",
+    "expected_decision": "DENY",
+    "expected_rule_ids": [
+      "IMG-LS-02"
+    ],
+    "request": {
+      "member_id": "M1007",
+      "procedure_code": "72148",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "Acute low back pain for 10 days after lifting. 2 weeks of NSAIDs and activity modification. Denies saddle anesthesia or bladder dysfunction. Neuro exam normal."
+      },
+      "documents": [
+        "clinical_notes"
+      ],
+      "request_id": "TC02"
+    }
+  },
+  {
+    "id": "TC03",
+    "title": "MRI lumbar spine with cauda equina red flag (waiver)",
+    "expected_decision": "APPROVE",
+    "expected_rule_ids": [
+      "IMG-LS-02"
+    ],
+    "request": {
+      "member_id": "M1001",
+      "procedure_code": "72148",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "M54.16"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "urgent",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "Severe radicular pain for 1 week with new saddle anesthesia and urinary retention; concern for cauda equina syndrome."
+      },
+      "documents": [
+        "clinical_notes"
+      ],
+      "request_id": "TC03"
+    }
+  },
+  {
+    "id": "TC04",
+    "title": "MRI knee without the required prior X-ray",
+    "expected_decision": "REQUEST_INFO",
+    "expected_rule_ids": [
+      "IMG-KN-02"
+    ],
+    "request": {
+      "member_id": "M1004",
+      "procedure_code": "73721",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "S83.241A"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "Medial knee pain with catching after a soccer injury. 6 weeks of physical therapy with persistent symptoms. Suspected medial meniscus tear."
+      },
+      "documents": [
+        "clinical_notes"
+      ],
+      "request_id": "TC04"
+    }
+  },
+  {
+    "id": "TC05",
+    "title": "Total knee arthroplasty meeting all criteria",
+    "expected_decision": "APPROVE",
+    "expected_rule_ids": [
+      "ORT-TKA-01",
+      "ORT-TKA-02",
+      "ORT-TKA-03",
+      "ORT-TKA-04",
+      "ORT-TKA-05"
+    ],
+    "request": {
+      "member_id": "M1002",
+      "procedure_code": "27447",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "M17.11"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "65M with right knee primary osteoarthritis. Radiographs show Kellgren-Lawrence grade IV with bone-on-bone medial compartment. 6 months of physical therapy, NSAIDs and two steroid injections failed. BMI 31.4."
+      },
+      "documents": [
+        "clinical_notes",
+        "imaging_report",
+        "operative_plan"
+      ],
+      "request_id": "TC05"
+    }
+  },
+  {
+    "id": "TC06",
+    "title": "Total knee arthroplasty with BMI above limit",
+    "expected_decision": "DENY",
+    "expected_rule_ids": [
+      "ORT-TKA-04"
+    ],
+    "request": {
+      "member_id": "M1007",
+      "procedure_code": "27447",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "M17.12"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "Left knee osteoarthritis, KL grade 3. 16 weeks of physical therapy and analgesics without benefit. BMI 42.3."
+      },
+      "documents": [
+        "clinical_notes",
+        "imaging_report",
+        "operative_plan"
+      ],
+      "request_id": "TC06"
+    }
+  },
+  {
+    "id": "TC07",
+    "title": "Bariatric surgery under Silver HMO (plan exclusion)",
+    "expected_decision": "DENY",
+    "expected_rule_ids": [
+      "GEN-005"
+    ],
+    "request": {
+      "member_id": "M1003",
+      "procedure_code": "43644",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "E66.01"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "BMI 44 with type 2 diabetes. Completed 7 months of a medically supervised weight-loss program."
+      },
+      "documents": [
+        "clinical_notes",
+        "psych_evaluation"
+      ],
+      "request_id": "TC07"
+    }
+  },
+  {
+    "id": "TC08",
+    "title": "Bariatric surgery missing psychological evaluation",
+    "expected_decision": "REQUEST_INFO",
+    "expected_rule_ids": [
+      "BAR-04"
+    ],
+    "request": {
+      "member_id": "M1004",
+      "procedure_code": "43644",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "E66.01",
+        "E11.9"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "BMI 37.2 with type 2 diabetes and hypertension. 7 months of medically supervised weight-loss program documented."
+      },
+      "documents": [
+        "clinical_notes"
+      ],
+      "request_id": "TC08"
+    }
+  },
+  {
+    "id": "TC09",
+    "title": "Cosmetic rhinoplasty",
+    "expected_decision": "DENY",
+    "expected_rule_ids": [
+      "PLS-RH-01"
+    ],
+    "request": {
+      "member_id": "M1005",
+      "procedure_code": "30400",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "Z41.1"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "Patient requests reshaping of nasal dorsal hump for aesthetic reasons. No breathing complaints."
+      },
+      "documents": [
+        "clinical_notes",
+        "photographs"
+      ],
+      "request_id": "TC09"
+    }
+  },
+  {
+    "id": "TC10",
+    "title": "Adalimumab after methotrexate failure",
+    "expected_decision": "APPROVE",
+    "expected_rule_ids": [
+      "RX-ADA-01",
+      "RX-ADA-02",
+      "RX-ADA-03"
+    ],
+    "request": {
+      "member_id": "M1001",
+      "procedure_code": "J0135",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "M05.79"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "Seropositive rheumatoid arthritis with active synovitis. Inadequate response to methotrexate 20 mg weekly for 5 months."
+      },
+      "documents": [
+        "clinical_notes",
+        "tb_screening"
+      ],
+      "request_id": "TC10"
+    }
+  },
+  {
+    "id": "TC11",
+    "title": "Colonoscopy (not on preauthorization list)",
+    "expected_decision": "APPROVE",
+    "expected_rule_ids": [
+      "GEN-003"
+    ],
+    "request": {
+      "member_id": "M1008",
+      "procedure_code": "45378",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "K92.1"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "Melena, evaluate for lower GI source."
+      },
+      "documents": [
+        "clinical_notes"
+      ],
+      "request_id": "TC11"
+    }
+  },
+  {
+    "id": "TC12",
+    "title": "Coverage lapsed before date of service",
+    "expected_decision": "DENY",
+    "expected_rule_ids": [
+      "GEN-001"
+    ],
+    "request": {
+      "member_id": "M1006",
+      "procedure_code": "72148",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "Chronic low back pain, 12 weeks of physical therapy."
+      },
+      "documents": [
+        "clinical_notes"
+      ],
+      "request_id": "TC12"
+    }
+  },
+  {
+    "id": "TC13",
+    "title": "In-lab sleep study, out-of-network on HMO",
+    "expected_decision": "DENY",
+    "expected_rule_ids": [
+      "GEN-002",
+      "SLP-02"
+    ],
+    "request": {
+      "member_id": "M1008",
+      "procedure_code": "95810",
+      "procedure_description": "",
+      "diagnosis_codes": [
+        "G47.33"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Out-of-Network Sleep Center",
+        "in_network": false
+      },
+      "clinical": {
+        "notes": "Loud snoring and witnessed apneas. Hypertension. No home sleep test performed."
+      },
+      "documents": [
+        "clinical_notes"
+      ],
+      "request_id": "TC13"
+    }
+  },
+  {
+    "id": "TC14",
+    "title": "Ambiguous procedure description, no code",
+    "expected_decision": "REQUEST_INFO",
+    "expected_rule_ids": [
+      "GEN-004"
+    ],
+    "request": {
+      "member_id": "M1001",
+      "procedure_description": "knee procedure",
+      "diagnosis_codes": [
+        "M25.561"
+      ],
+      "date_of_service": "2026-12-20",
+      "urgency": "routine",
+      "provider": {
+        "npi": "1234567890",
+        "name": "Synthetic Clinic",
+        "in_network": true
+      },
+      "clinical": {
+        "notes": "Right knee pain."
+      },
+      "documents": [
+        "clinical_notes"
+      ],
+      "request_id": "TC14"
+    }
+  }
+]
